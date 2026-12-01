@@ -5,7 +5,7 @@ def analyze_file(filename):
 
         count_lines = 0
         max_line = ''
-        uniqe_words = []
+        uniqe_words = set()
         count_words = 0
 
         for line in text_lines:
@@ -15,13 +15,15 @@ def analyze_file(filename):
                 max_line = line
 
             for word in line.split():
-                if word not in uniqe_words:
-                    uniqe_words.append(word)
+                uniqe_words.add(word)
 
                 count_words += 1
 
 
-        otvet = {1: count_lines, 2: max_line.split('\n'), 3: uniqe_words, 4: count_words}
-        for k, v in otvet.items():
+        result = {"Количество строк": count_lines,
+                 "Самая длинная строка": max_line.split('\n'),
+                 "Уникальные слова": uniqe_words,
+                 "Количество слов": count_words}
+        for k, v in result.items():
             print(f'{k}: {v}')
 print(analyze_file("data/article.txt"))
