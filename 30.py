@@ -14,7 +14,7 @@ def analyze_file(filename):
             if len(line) > len(max_line):
                 max_line = line
 
-            for word in line.split(' '):
+            for word in line.split():
                 if word not in uniqe_words:
                     uniqe_words.append(word)
 
